@@ -1,0 +1,17 @@
+{% extends 'base/base.html' %}
+
+{% load static %}
+{% block title %}All Meetups{% endblock %}
+{% block site_css %}
+  <link rel="stylesheet" href="{% static 'meetups/styles/all_meetups.css' %}">
+  <script src="{% static 'meetups/script/script.js' %}"></script>
+{% endblock %}
+{% block main_heading %}We got Great meetups Coming up!{% endblock %}
+{% block header_content %}
+<p>Find the one that best suits your needs!</p>
+{% endblock %}
+{% block body %}
+  {% for meetup in meetups %}
+    {% include 'meetups/includes/meetup-item.html' with meetup=meetup %}
+  {% endfor %}
+{% endblock %}

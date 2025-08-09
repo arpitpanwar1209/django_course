@@ -1,0 +1,37 @@
+
+
+
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}{{ meetup.title }}{% endblock %}
+
+{% block site_css %}
+  <link rel="stylesheet" href="{% static 'meetups/styles/meetup-detail.css' %}">
+{% endblock %}
+
+{% block main_heading %}{{ meetup.title  }}{% endblock %}
+
+{% block header_content %}
+  <address><strong>Location:</strong> {{ meetup.location }}</address>
+{% endblock %}
+
+{% block body %}
+{% if meetup_found %}
+  <section id="description">
+    <h2>Description</h2>
+    <p>{{  meetup.description }}</p>
+  </section>
+
+  <section id="organizer">
+    <p><strong>Organizer:</strong> {{  meetup.organizer }}</p>
+    <p><strong>Contact:</strong> {{ meetup.contact_email  }}</p>
+  </section>
+{% else %}
+<p>No, meetup found for this slug, sorry!</p>
+{% endif %}
+  
+  <!-- <footer>
+     <p><strong>Date:</strong> {{ meetup.date }}</p> 
+  </footer> -->
+{% endblock %}
